@@ -1,86 +1,61 @@
-# NexusAI - Autonomous Tech Content & Learning Agent
+# NexusAI: LinkedIn Tech News Agent
 
-NexusAI is a full-stack web application designed to track real-world technology news, generate ready-to-publish LinkedIn posts, aggregate arXiv research papers, and provide interactive developer quizzes and learning roadmaps.
+An AI agent that follows real tech news, picks the stories that matter, and turns them into ready-to-publish LinkedIn posts. It also pairs each story with research papers, quizzes and learning roadmaps.
 
-I built this project to solve a real problem: keeping up with fast-moving tech releases while maintaining a consistent technical personal brand on LinkedIn without spending hours every day scouring different news sites.
+## Why I built it
 
----
+Keeping up with tech releases takes hours every day, and so does posting regularly on LinkedIn. I wanted one tool that reads the news for me, writes a solid first draft, and helps me learn from what's happening at the same time.
 
-## What it does
+## How it works
 
-- Live News Ingestion: Fetches real-world top stories from Hacker News and arXiv export APIs in real time across AI, Cloud Computing, DevOps, Web Development, and Cybersecurity.
-- Ready-to-Publish Posts: Takes the top trending story from each ingestion cycle and generates a structured LinkedIn post draft tailored for software engineers.
-- arXiv Research Papers: Pairs news stories with relevant academic research preprints, author credits, citation metrics, and direct PDF downloads.
-- Interactive Quizzes & Badges: Generates 5 multiple-choice questions per cycle based on live news, awarding XP points, developer badges, and a downloadable PDF certificate with a verification QR code.
-- Project Implementation Roadmaps: Converts live news releases into step-by-step technical roadmaps with direct links to official certificate courses from Google Cloud, AWS, DeepLearning.AI, NVIDIA, and Microsoft.
-- Fast Page Navigation: Uses Next.js App Router link prefetching and in-memory global caching for instant 0ms page-to-page navigation.
+News sources → Research agent → Ranking agent → Analysis agent → Writer agent → Verification agent → Notification agent
 
----
+- Research agent → collects fresh stories from tech RSS feeds and skips anything already covered
+- Ranking agent → scores the stories and picks the most relevant ones
+- Analysis agent → works out what each story means for software engineers
+- Writer agent → drafts a LinkedIn post using Google Gemini
+- Verification agent → checks the draft before it's saved
+- Notification agent → sends the finished post to you by email or Telegram
+- History database → stores past posts so the same story isn't covered twice
 
-## Project Structure
+## Features
 
-- frontend/: Next.js 14 application built with TypeScript, TailwindCSS, and Lucide Icons.
-- backend/: FastAPI Python backend powering RAG context retrieval and Gemini 2.5 Flash API calls.
-- agents/: Orchestration and multi-agent pipeline scripts.
+- Live news from Hacker News and arXiv across AI, cloud, DevOps, web development and cybersecurity
+- LinkedIn post drafts written for an engineering audience
+- Related arXiv research papers with authors and PDF links
+- Quizzes on each news cycle with XP points, badges and a downloadable certificate
+- Learning roadmaps that link each release to official courses from Google Cloud, AWS, DeepLearning.AI, NVIDIA and Microsoft
+- Dashboard pages for news, trending topics, papers, posts, bookmarks, analytics and settings
 
----
+## Tech stack
 
-## How to run it locally
+- Python and FastAPI → backend API and agent pipeline
+- Google Gemini → post generation and analysis
+- SQLAlchemy, PostgreSQL and SQLite → data and post history
+- Next.js 14, React, TypeScript and Tailwind CSS → dashboard
+- feedparser → RSS news ingestion
+- Vercel and Render → deployment
 
-First, clone the repository to your local machine:
+## Run it locally
 
-git clone https://github.com/2300090185/Linkedln-Ai-Agent-.git
-cd Linkedln-Ai-Agent-
+1. Clone the repository:
+   `git clone https://github.com/2300090185/Linkedln-Ai-Agent-.git`
+2. Copy `.env.example` to `.env` and add your own `GEMINI_API_KEY`
+3. Start the frontend:
+   `cd frontend` → `npm install` → `npm run dev`
+4. Open http://localhost:3000
 
-Next, move into the frontend directory and install the dependencies:
+The backend dependencies are in `backend/requirements.txt`. Deployment steps for Vercel and Render are in DEPLOYMENT.md, and the API is described in API.md.
 
-cd frontend
-npm install
+## Project structure
 
-Start the Next.js development server:
+- agents → the six agents and the orchestration engine
+- backend → FastAPI app, services and configuration
+- frontend → Next.js dashboard
+- news → RSS reader and feed manager
+- database → schema, models and database access
+- prompts → prompt templates for the writer, analysis and ranking agents
 
-npm run dev
+## Author
 
-Open your browser and navigate to http://localhost:3000 to interact with the dashboard.
-
----
-
-## Production Build
-
-To verify that the application compiles cleanly for production:
-
-cd frontend
-npm run build
-
-All 19 application routes compile statically with zero errors.
-
----
-
-## Deployment
-
-### Deploying Frontend to Vercel (Recommended for Frontend)
-
-1. Push your code to GitHub.
-2. Go to [Vercel Dashboard](https://vercel.com/new) and import your repository `Linkedln-Ai-Agent-`.
-3. Vercel automatically detects [vercel.json](file:///c:/Users/saran/Desktop/Linkedln%20ai%20agent/vercel.json) and configures the build settings.
-4. Add Environment Variable:
-   - `NEXT_PUBLIC_API_URL`: `https://linkedin-ai-agent-backend.onrender.com/api/v1`
-5. Click **Deploy**.
-
----
-
-### Deploying to Render (Full-Stack Blueprint)
-
-1. Push your code to GitHub.
-2. Go to [Render Dashboard](https://dashboard.render.com/) and create a new **Blueprint**.
-3. Connect your repository. Render automatically reads [render.yaml](file:///c:/Users/saran/Desktop/Linkedln%20ai%20agent/render.yaml) to configure both backend & frontend web services.
-4. Set the environment variables (`GEMINI_API_KEY`, `DATABASE_URL`, `NEXT_PUBLIC_API_URL`, etc.).
-5. Click **Apply**.
-
-For complete step-by-step instructions, see [DEPLOYMENT.md](file:///c:/Users/saran/Desktop/Linkedln%20ai%20agent/DEPLOYMENT.md).
-
----
-
-## License
-
-This project is open-source under the MIT License.
+Built by N. C. Krishna Saran.
