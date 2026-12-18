@@ -33,3 +33,7 @@ __pycache__/
 *.tsbuildinfo
 .vercel/
 
+
+# Local runtime data
+history/*.db
+output/latest_post.md
